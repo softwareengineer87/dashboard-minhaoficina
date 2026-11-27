@@ -137,11 +137,11 @@ function useNote() {
       const convertPage = page === 0 ? 1 : Number(page);
       let response;
       if (name) {
-        response = await fetch(`${baseURL}/dashboard/notes/${businessId}?page=${convertPage}&name=${name}`, {
+        response = await fetch(`${baseURL}/notes/${businessId}?page=${convertPage}&name=${name}`, {
           credentials: 'include'
         });
       } else {
-        response = await fetch(`${baseURL}/dashboard/notes/${businessId}?page=${convertPage}`, {
+        response = await fetch(`${baseURL}/notes/${businessId}?page=${convertPage}`, {
           credentials: 'include'
         });
       }

@@ -8,7 +8,7 @@ import { useStock } from '@/data/hooks/useStock';
 import { formatPrice } from '@/utils/FormatPrice';
 import { useSearch } from '@/data/hooks/useSearch';
 import { PaginationModel } from '@/models/PaginationModel';
-import { FormEvent, useContext, useEffect, useState } from 'react';
+import { useContext, useEffect } from 'react';
 import { Auth } from '@/data/contexts/Auth';
 
 interface StocksPros {

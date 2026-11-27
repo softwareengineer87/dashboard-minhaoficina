@@ -26,7 +26,7 @@ function useStock() {
 
   async function saveStock(stock: Partial<Stock>) {
     try {
-      const response = await fetch(`${baseURL}/stock/${business.payload?.businessId}`, {
+      const response = await fetch(`${baseURL}/stocks/${business.payload?.businessId}`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
@@ -54,7 +54,7 @@ function useStock() {
 
   async function updateStock(stock: Partial<Stock>) {
     try {
-      const response = await fetch(`${baseURL}/stock/${stock.product_id}/${stock.business_id}`, {
+      const response = await fetch(`${baseURL}/stocks/${stock.product_id}/${stock.business_id}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json'
@@ -82,7 +82,7 @@ function useStock() {
 
   async function stockDelete(productId: string) {
     try {
-      const response = await fetch(`${baseURL}/stock/${productId}`, {
+      const response = await fetch(`${baseURL}/stocks/${productId}`, {
         method: 'DELETE',
         headers: {
           'Content-Type': 'application/json'
@@ -131,7 +131,7 @@ function useStock() {
 
   async function searchStocks(businessId: string, title: string) {
     try {
-      const response = await fetch(`${baseURL}/stock/search/${businessId}?title=${title}`);
+      const response = await fetch(`${baseURL}/stocks/search/${businessId}?title=${title}`);
       handleActiveMessage();
       const data = await response.json();
       setStocks(data);
