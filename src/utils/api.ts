@@ -1,6 +1,6 @@
 
-// const baseURL = 'https://api.supagenda.com.br';
-const baseURL = 'http://localhost:3333';
+const baseURL = 'https://minhaoficina-backendv2.onrender.com/';
+// const baseURL = 'http://localhost:3333';
 
 export { baseURL }
 
