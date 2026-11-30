@@ -12,3 +12,20 @@
   border-radius: .5rem;
   cursor: pointer;
 }
+
+.stock .box-stocks .box-stats {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.box-stocks .box-stats .stock-stats {
+  display: flex;
+  gap: 2rem;
+}
+
+.box-stocks .box-stats p span {
+  color: var(--color-red);
+  padding: .5rem 2rem;
+  font-weight: 700;
+}

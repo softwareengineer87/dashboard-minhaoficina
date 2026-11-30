@@ -9,6 +9,8 @@ function useStock() {
   const [stocks, setStocks] = useState<Stock[]>([]);
   const [allStocks, setAllStocks] = useState<Stock[]>([]);
   const [pagination, setPagination] = useState<PaginationModel>({} as PaginationModel);
+  const [totalValueProducts, setTotalValueProducts] = useState<number>(0);
+  const [productQuantity, setPoductQuantity] = useState<number>(0);
 
   const [message, setMessage] = useState<string>('');
   const [status, setStatus] = useState<boolean>(false);
@@ -128,6 +130,17 @@ function useStock() {
     }
   }
 
+  function getTotalValueProducts() {
+    let total = 0;
+    let quantity = 0;
+    for (const product of allStocks) {
+      total += Number(product.price) * Number(product.quantity);
+      quantity += Number(product.quantity);
+    }
+    setTotalValueProducts(total);
+    setPoductQuantity(quantity);
+  }
+
 
   async function searchStocks(businessId: string, title: string) {
     try {
@@ -142,7 +155,8 @@ function useStock() {
   }
 
   useEffect(() => {
-    // loadStocks(business.payload?.businessId, 1);
+    loadStocks(business.payload?.businessId, 1);
+    getTotalValueProducts();
   }, [stocks]);
 
   return {
@@ -153,6 +167,8 @@ function useStock() {
     saveStock,
     updateStock,
     stockDelete,
+    totalValueProducts,
+    productQuantity,
     message,
     status,
     activeMessage

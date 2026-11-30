@@ -8,6 +8,9 @@ import { FormStock } from '@/components/FormStock';
 import { Stocks } from '@/components/Stocks';
 import { useStock } from '@/data/hooks/useStock';
 import { Message } from '@/components/Message';
+import { StatisticCard } from '@/components/StatisticCard';
+import { IconCurrencyDollar, IconList } from '@tabler/icons-react';
+import { Format } from '@/utils/Format';
 
 function StockPage() {
 
@@ -23,6 +26,8 @@ function StockPage() {
     saveStock,
     updateStock,
     stockDelete,
+    totalValueProducts,
+    productQuantity,
     message,
     status,
     activeMessage
@@ -84,12 +89,26 @@ function StockPage() {
           />
         ) : (
           <div className='box-stocks'>
-            <button
-              className='btn-create'
-              onClick={() => setStock({})}
-            >
-              Cadastrar produto
-            </button>
+            <div className='box-stats'>
+              <section className='stock-stats'>
+                <StatisticCard
+                  total={productQuantity}
+                  description='Total de produtos cadastrados'
+                  icon={<IconList />}
+                />
+                <StatisticCard
+                  total={Format.formatPrice(totalValueProducts)}
+                  description='Valor total em produtos'
+                  icon={<IconCurrencyDollar />}
+                />
+              </section>
+              <button
+                className='btn-create'
+                onClick={() => setStock({})}
+              >
+                Cadastrar produto
+              </button>
+            </div>
             <Stocks
               stocks={stocks}
               pagination={pagination}
