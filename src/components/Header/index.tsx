@@ -1,11 +1,10 @@
 'use client';
 
 import { Auth } from "@/data/contexts/Auth";
-import { IconDashboard, IconUser } from "@tabler/icons-react";
+import { IconDashboard } from "@tabler/icons-react";
 import { useContext, useEffect } from "react";
 import './header.css';
 import Image from "next/image";
-import { NotificationCenter } from "../NotificationCenter";
 
 function Header() {
 
@@ -27,7 +26,6 @@ function Header() {
           <p>Dashboard</p>
         </div>
         <div className="header-right">
-          <NotificationCenter />
           <div className='header-box'>
             <div className='infos'>
               <p>{business.payload?.name}</p>

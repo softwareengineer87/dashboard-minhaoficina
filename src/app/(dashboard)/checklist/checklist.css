@@ -1,0 +1,9 @@
+.checklist-container .list {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.checklist-container .list .btn-checklist {
+  align-self: self-end;
+}

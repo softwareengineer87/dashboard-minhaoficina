@@ -1,5 +1,4 @@
 import { useContext, useEffect, useState } from 'react';
-import type note from '../../models/Note';
 import './form-note.css';
 import { Message } from '../Message';
 import { IconX } from '@tabler/icons-react';
@@ -14,7 +13,7 @@ import { useSearch } from '@/data/hooks/useSearch';
 import { ProductItems } from '@/models/ProductItems';
 
 interface FormNoteProps {
-  changeNote(note: note): void;
+  changeNote(note: Note): void;
   note: Note;
   totalPrice: number;
   changeTotal(total: number): void;

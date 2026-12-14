@@ -1,26 +1,19 @@
 'use client';
 
 import './page.css';
-import { useContext, useEffect, useRef, useState } from 'react';
+import { useContext, useEffect } from 'react';
 import { Auth } from '@/data/contexts/Auth';
 import { Message } from '@/components/Message';
 import { Search } from '@/components/Search';
 import { Notes } from '@/components/Notes';
 import { Statistics } from '@/components/Statistics';
 import { useNotification } from '@/data/hooks/useNotificaction';
-import { useStock } from '@/data/hooks/useStock';
 import { LiteStocks } from '@/components/LiteStocks';
 
 export default function Home() {
 
-  const [notification, setNotification] = useState<string>('');
-
-
   const {
-    sendNotification,
     getNotifications,
-    addNotification,
-    notifications
   } = useNotification();
 
   const {

@@ -1,12 +1,14 @@
+'use client'
+
 import { Format } from "@/utils/Format";
 import { StatisticCard } from "../StatisticCard";
 import {
-  IconCalendar,
   IconCurrencyDollar,
   IconList,
-  IconTool
+  IconUsers
 } from '@tabler/icons-react';
 import { useStock } from "@/data/hooks/useStock";
+import { useCustomer } from "@/data/hooks/useCustomer";
 
 function Statistics() {
 
@@ -15,17 +17,21 @@ function Statistics() {
     productQuantity
   } = useStock();
 
+  const {
+    customers
+  } = useCustomer();
+
   return (
     <section className='statistics'>
       <StatisticCard
-        total={0}
-        description='Serviços cadastrados'
-        icon={<IconTool />}
+        total={customers.length}
+        description='Total de clientes'
+        icon={<IconUsers />}
       />
       <StatisticCard
-        total={0}
-        description='Agendamentos'
-        icon={<IconCalendar />}
+        total={Format.formatPrice(0)}
+        description='Receita mensal'
+        icon={<IconCurrencyDollar />}
       />
       <StatisticCard
         total={productQuantity}

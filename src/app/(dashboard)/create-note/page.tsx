@@ -3,7 +3,6 @@
 import { useEffect, useState } from 'react';
 import './create.css';
 import CreatePdf from '@/components/CreatePdf';
-import { PartPdf } from '@/models/Part';
 import { FormNote } from '@/components/FormNote';
 import Note from '@/models/Note';
 import { ProductItems } from '@/models/ProductItems';
