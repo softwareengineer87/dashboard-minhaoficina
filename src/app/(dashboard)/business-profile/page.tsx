@@ -83,7 +83,7 @@ function BusinessProfile() {
       <div className='box-plan'>
         <h2>Perfil da empresa</h2>
         <div className='plan'>
-          <p>Seu plano <h3>{businessDetail.plan}</h3></p>
+          <p>Seu plano <h3>basic</h3></p>
         </div>
       </div>
       {showForm ? (
@@ -104,9 +104,9 @@ function BusinessProfile() {
           >
             Editar seus dados
           </button>
-          {logoData.url ? (
+          {logoData?.url ? (
             <Image
-              src={logoData.url}
+              src={logoData?.url}
               width={300}
               height={150}
               alt='Logotipo da empresa'

@@ -5,19 +5,22 @@ import { useState } from "react";
 interface SearchTableProps {
   searchParams: URLSearchParams;
   pathname: any;
-  onCallback: (...args: any[]) => void;
+  loadCb(
+    businessId: string,
+    page: number,
+    title?: string
+  ): Promise<void>;
 }
 
 function SearchTable({
-  onCallback,
+  loadCb,
   searchParams,
   pathname
 }: SearchTableProps) {
   const [nameState, setNameState] = useState<string | null>('');
   const { search } = useSearch({
-    searchParams,
-    pathname,
-    onCallback
+    paramName: pathname,
+    loadCb
   });
 
   return (

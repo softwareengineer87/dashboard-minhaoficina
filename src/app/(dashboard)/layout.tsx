@@ -1,5 +1,6 @@
 import { Page } from '@/components/template/Page';
 import './layout.css';
+import { Suspense } from 'react';
 
 export default function DashboardLayout({
   children,
@@ -10,7 +11,9 @@ export default function DashboardLayout({
   return (
     <html lang="en">
       <body>
-        <Page>{children}</Page>
+        <Suspense fallback={'carregando...'}>
+          <Page>{children}</Page>
+        </Suspense>
       </body>
     </html>
   );
